@@ -2,6 +2,7 @@
 
 > **Nebius AI Builder Hackathon (Built on NVIDIA Accelerated Computing)**
 > - **Live Studio:** https://kbjexhibition-ui.github.io/specforge-nebius/
+> - **YouTube Live Demo (1080p):** https://youtu.be/Owd2y7D9Fto
 > - **Hosting Provider & Endpoint:** **Nebius Token Factory** (`https://api.tokenfactory.nebius.com/v1/chat/completions`, direct runtime API, zero third-party routers)
 > - **Featured NVIDIA Model:** **NVIDIA Nemotron 3.5 Super VL** (`nvidia/nemotron-3.5-super-vl-120b-a12b`) + `nvidia/nemotron-3-super-120b-a12b` + `nvidia/Nemotron-3_5-Lightning`
 
