@@ -3,13 +3,13 @@
  * Endpoint: https://api.studio.nebius.com/v1/chat/completions (No third-party routers)
  */
 
-export const NEBIUS_ENDPOINT = 'https://api.studio.nebius.com/v1/chat/completions';
+export const NEBIUS_ENDPOINT = 'https://api.tokenfactory.nebius.com/v1/chat/completions';
 
 const PRESETS = {
   ledger: {
     spec: 'Build a production-grade idempotent Payment Ledger microservice with double-entry invariants, PostgreSQL serializable transactions, rate-limiting middleware, OpenTelemetry tracing, and a Nebius AI Cloud Kubernetes deployment manifest.',
     outputs: {
-      architect: `# ARCHITECTURE SPEC (NVIDIA Nemotron-Ultra-253B via Nebius Token Factory)
+      architect: `# ARCHITECTURE SPEC (NVIDIA Nemotron 3.5 Super VL · nvidia/nemotron-3.5-super-vl-120b-a12b via Nebius Token Factory)
 ## 1. Double-Entry Invariants (Hard Constraints)
 - Every journal transaction MUST satisfy SUM(debits) == SUM(credits) in integer minor units (cents).
 - Every POST /v1/transfers request requires an Idempotency-Key header stored in a UNIQUE index with payload SHA-256 hash verification.
@@ -91,7 +91,7 @@ export async function postTransfer(pool: Pool, input: TransferInput) {
   }
   throw new Error('SERIALIZATION_RETRY_EXHAUSTED');
 }`,
-      auditor: `# SECURITY & INVARIANT AUDIT (NVIDIA Nemotron-Super-49B via Nebius Token Factory)
+      auditor: `# SECURITY & INVARIANT AUDIT (NVIDIA Nemotron 3 Super 120B · nvidia/nemotron-3-super-120b-a12b via Nebius Token Factory)
 ## Overall Verification Score: 96 / 100 (PASS)
 
 [PASS] Double-Entry Conservation: Single atomic INSERT writes (-amount, +amount) inside SERIALIZABLE TX.
@@ -125,7 +125,7 @@ spec:
             - containerPort: 8080
           env:
             - name: NEBIUS_TOKEN_FACTORY_URL
-              value: "https://api.studio.nebius.com/v1"
+              value: "https://api.tokenfactory.nebius.com/v1"
           readinessProbe:
             httpGet:
               path: /healthz

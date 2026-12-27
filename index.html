@@ -26,7 +26,7 @@
       <div class="kpi-strip">
         <div class="kpi-chip">
           <span class="kpi-label">ENDPOINT</span>
-          <span class="kpi-val mono">api.studio.nebius.com/v1</span>
+          <span class="kpi-val mono">api.tokenfactory.nebius.com/v1</span>
         </div>
         <div class="kpi-chip">
           <span class="kpi-label">AUDIT SCORE</span>
@@ -72,33 +72,33 @@
             <span class="agent-dot a1"></span>
             <span class="agent-role">Architect</span>
             <select id="modelArchitect">
-              <option value="nvidia/Llama-3_1-Nemotron-Ultra-253B-v1" selected>nvidia/Llama-3_1-Nemotron-Ultra-253B-v1</option>
-              <option value="nvidia/Llama-3.3-Nemotron-Super-49B-v1">nvidia/Llama-3.3-Nemotron-Super-49B-v1</option>
-              <option value="deepseek-ai/DeepSeek-R1">deepseek-ai/DeepSeek-R1</option>
+              <option value="nvidia/nemotron-3.5-super-vl-120b-a12b" selected>nvidia/nemotron-3.5-super-vl-120b-a12b</option>
+              <option value="nvidia/Nemotron-3-Ultra-550b-a55b">nvidia/Nemotron-3-Ultra-550b-a55b</option>
+              <option value="deepseek-ai/DeepSeek-V4-Pro">deepseek-ai/DeepSeek-V4-Pro</option>
             </select>
           </div>
           <div class="model-row">
             <span class="agent-dot a2"></span>
             <span class="agent-role">Builder</span>
             <select id="modelBuilder">
-              <option value="Qwen/Qwen2.5-Coder-32B-Instruct" selected>Qwen/Qwen2.5-Coder-32B-Instruct</option>
-              <option value="meta-llama/Llama-3.3-70B-Instruct">meta-llama/Llama-3.3-70B-Instruct</option>
+              <option value="moonshotai/Kimi-K2.7-Code" selected>moonshotai/Kimi-K2.7-Code</option>
+              <option value="Qwen/Qwen3.5-397B-A17B">Qwen/Qwen3.5-397B-A17B</option>
             </select>
           </div>
           <div class="model-row">
             <span class="agent-dot a3"></span>
             <span class="agent-role">Auditor</span>
             <select id="modelAuditor">
-              <option value="nvidia/Llama-3.3-Nemotron-Super-49B-v1" selected>nvidia/Llama-3.3-Nemotron-Super-49B-v1</option>
-              <option value="nvidia/Llama-3_1-Nemotron-Ultra-253B-v1">nvidia/Llama-3_1-Nemotron-Ultra-253B-v1</option>
+              <option value="nvidia/nemotron-3-super-120b-a12b" selected>nvidia/nemotron-3-super-120b-a12b</option>
+              <option value="nvidia/nemotron-3.5-super-vl-120b-a12b">nvidia/nemotron-3.5-super-vl-120b-a12b</option>
             </select>
           </div>
           <div class="model-row">
             <span class="agent-dot a4"></span>
             <span class="agent-role">Cloud Ops</span>
             <select id="modelOps">
-              <option value="meta-llama/Llama-3.3-70B-Instruct" selected>meta-llama/Llama-3.3-70B-Instruct</option>
-              <option value="nvidia/Llama-3.3-Nemotron-Super-49B-v1">nvidia/Llama-3.3-Nemotron-Super-49B-v1</option>
+              <option value="nvidia/Nemotron-3_5-Lightning" selected>nvidia/Nemotron-3_5-Lightning</option>
+              <option value="Qwen/Qwen3.5-397B-A17B">Qwen/Qwen3.5-397B-A17B</option>
             </select>
           </div>
         </div>
@@ -113,22 +113,22 @@
           <div class="dag-nodes">
             <div class="dag-node" id="node-architect">
               <div class="dag-step">01 · ARCHITECT</div>
-              <div class="dag-model">Nemotron Ultra 253B</div>
+              <div class="dag-model">Nemotron 3.5 Super VL</div>
               <div class="dag-state" id="state-architect">IDLE</div>
             </div>
             <div class="dag-node" id="node-builder">
               <div class="dag-step">02 · BUILDER</div>
-              <div class="dag-model">Qwen2.5-Coder 32B</div>
+              <div class="dag-model">Kimi K2.7 Code</div>
               <div class="dag-state" id="state-builder">IDLE</div>
             </div>
             <div class="dag-node" id="node-auditor">
               <div class="dag-step">03 · AUDITOR</div>
-              <div class="dag-model">Nemotron Super 49B</div>
+              <div class="dag-model">Nemotron 3 Super 120B</div>
               <div class="dag-state" id="state-auditor">IDLE</div>
             </div>
             <div class="dag-node" id="node-ops">
               <div class="dag-step">04 · CLOUD OPS</div>
-              <div class="dag-model">Llama-3.3 70B</div>
+              <div class="dag-model">Nemotron 3.5 Lightning</div>
               <div class="dag-state" id="state-ops">IDLE</div>
             </div>
           </div>
@@ -149,7 +149,7 @@
 
         <pre class="code-viewer" id="artifactViewer">Click "Run 4-Agent Pipeline" to orchestrate NVIDIA Nemotron + Qwen2.5-Coder + Llama-3.3 via Nebius Token Factory.
 
-• Enter your Nebius Token Factory API key in the top bar for live direct inference against https://api.studio.nebius.com/v1/chat/completions.
+• Enter your Nebius Token Factory API key in the top bar for live direct inference against https://api.tokenfactory.nebius.com/v1/chat/completions.
 • Or run immediately in Interactive Replay Mode to inspect full deterministic outputs, security audit gates, and Nebius AI Cloud manifests.</pre>
       </section>
 
@@ -176,10 +176,10 @@
               <span class="tag">PARETO TRACKER</span>
             </div>
             <div class="cost-bars" id="costBars">
-              <div class="cost-row"><span>Architect (Nemotron 253B)</span><span class="mono" id="cost-architect">0 tok</span></div>
-              <div class="cost-row"><span>Builder (Qwen2.5-Coder)</span><span class="mono" id="cost-builder">0 tok</span></div>
-              <div class="cost-row"><span>Auditor (Nemotron 49B)</span><span class="mono" id="cost-auditor">0 tok</span></div>
-              <div class="cost-row"><span>Cloud Ops (Llama-3.3 70B)</span><span class="mono" id="cost-ops">0 tok</span></div>
+              <div class="cost-row"><span>Architect (Nemotron 3.5 Super VL)</span><span class="mono" id="cost-architect">0 tok</span></div>
+              <div class="cost-row"><span>Builder (Kimi K2.7 Code)</span><span class="mono" id="cost-builder">0 tok</span></div>
+              <div class="cost-row"><span>Auditor (Nemotron 3 Super 120B)</span><span class="mono" id="cost-auditor">0 tok</span></div>
+              <div class="cost-row"><span>Cloud Ops (Nemotron 3.5 Lightning)</span><span class="mono" id="cost-ops">0 tok</span></div>
             </div>
           </div>
 
